@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veya Aesthetic Clinic — Skin care, assessed properly</title>
+<meta name="description" content="A premium aesthetic clinic built around one idea: understand the skin before you treat it. Consultation-led skincare and treatments for adults 28–55.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#F2F0EA;
+    --paper:#FFFFFF;
+    --ink:#20241F;
+    --ink-soft:#454A42;
+    --sage:#6F8F76;
+    --sage-deep:#3F5544;
+    --plum:#8C5563;
+    --line:#DAD5C6;
+    --stone:#8C8778;
+    --radius:14px;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    line-height:1.12;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  :focus-visible{outline:2px solid var(--sage-deep); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    border-bottom:1px solid var(--line);
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background:rgba(242,240,234,0.92);
+    backdrop-filter:blur(6px);
+    z-index:-1;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:var(--wrap); margin:0 auto;
+  }
+  .logo{
+    font-family:'Newsreader', serif; font-size:22px; font-weight:600; letter-spacing:0.01em;
+  }
+  .logo span{color:var(--sage-deep); font-style:italic; font-weight:500;}
+  .nav-links{display:flex; gap:36px; align-items:center;}
+  .nav-links a{font-size:14.5px; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ink); color:#FFFFFF;
+    padding:11px 22px; border-radius:100px; font-size:14px; font-weight:500;
+  }
+  .nav-cta:hover{background:var(--sage-deep);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 96px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .hero-copy .eyebrow{margin-bottom:18px; display:block;}
+  .hero-copy h1{
+    font-size:52px;
+    max-width:15ch;
+  }
+  .hero-copy h1 em{font-style:italic; color:var(--sage-deep);}
+  .hero-copy p.lede{
+    margin-top:24px; font-size:18px; color:var(--ink-soft); max-width:44ch;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 28px; border-radius:100px; font-size:15px; font-weight:500;
+    border:1px solid transparent; cursor:pointer; transition:background 0.15s, color 0.15s, border-color .15s;
+  }
+  .btn-primary{background:var(--ink); color:var(--porcelain);}
+  .btn-primary:hover{background:var(--sage-deep);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--porcelain);}
+  .hero-trust{
+    margin-top:40px; display:flex; gap:28px; flex-wrap:wrap;
+  }
+  .hero-trust div{font-size:13px; color:var(--stone); max-width:16ch;}
+  .hero-trust strong{display:block; font-family:'Newsreader',serif; font-size:22px; color:var(--ink); font-weight:500;}
+
+  .hero-visual{position:relative;}
+  .hero-photo-frame{
+    position:relative; border-radius:var(--radius); overflow:hidden;
+    aspect-ratio:4/5; background:var(--stone);
+  }
+  .hero-photo-frame img{width:100%; height:100%; object-fit:cover;}
+  .chip{
+    position:absolute; background:rgba(255,255,255,0.94);
+    border:1px solid var(--line);
+    border-radius:8px; padding:8px 12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em;
+    color:var(--ink-soft); box-shadow:0 6px 18px rgba(32,36,31,0.08);
+  }
+  .chip b{color:var(--sage-deep); font-weight:600;}
+  .chip-1{top:9%; left:-8%;}
+  .chip-2{top:44%; right:-9%;}
+  .chip-3{bottom:8%; left:-6%;}
+
+  /* ---------- SECTION BASE ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:16px; display:block;}
+  .section-head h2{font-size:36px;}
+  .section-head p{margin-top:18px; font-size:17px; color:var(--ink-soft);}
+  .divider{border:none; border-top:1px solid var(--line); margin:0;}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy{background:var(--paper);}
+  .philosophy-grid{display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;}
+  .philosophy-statement{font-family:'Newsreader', serif; font-size:30px; font-weight:400; line-height:1.35; font-style:italic; color:var(--ink);}
+  .philosophy-list{display:flex; flex-direction:column; gap:26px;}
+  .philosophy-item{display:flex; gap:18px;}
+  .philosophy-item .mark{color:var(--sage-deep); font-size:20px; line-height:1.6;}
+  .philosophy-item h4{font-size:17px; font-weight:600; font-family:'IBM Plex Sans'; margin-bottom:4px;}
+  .philosophy-item p{color:var(--ink-soft); font-size:15px;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .service-card{background:var(--paper); padding:34px 30px; display:flex; flex-direction:column; gap:14px;}
+  .service-card .tag{font-family:'IBM Plex Mono'; font-size:11px; color:var(--stone); letter-spacing:.06em; text-transform:uppercase;}
+  .service-card h3{font-size:21px; font-weight:500;}
+  .service-card p{font-size:14.5px; color:var(--ink-soft);}
+  .service-card a{font-size:13.5px; font-weight:500; color:var(--sage-deep); margin-top:auto; padding-top:10px;}
+  .service-card a:hover{color:var(--ink);}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--porcelain);}
+  .process-row{display:grid; grid-template-columns:0.8fr 1.2fr; gap:64px; align-items:center;}
+  .process-photo{border-radius:var(--radius); overflow:hidden; aspect-ratio:4/5;}
+  .process-photo img{width:100%; height:100%; object-fit:cover;}
+  .steps{display:flex; flex-direction:column;}
+  .step{display:flex; gap:24px; padding:26px 0; border-top:1px solid var(--line);}
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step .num{font-family:'IBM Plex Mono'; font-size:13px; color:var(--sage-deep); padding-top:4px; min-width:28px;}
+  .step h4{font-size:19px; font-weight:500; margin-bottom:6px;}
+  .step p{font-size:14.5px; color:var(--ink-soft); max-width:52ch;}
+
+  /* ---------- TEAM ---------- */
+  .team{background:var(--paper);}
+  .team-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:48px;}
+  .team-card{display:flex; gap:24px;}
+  .team-photo{width:140px; height:140px; border-radius:12px; overflow:hidden; flex-shrink:0;}
+  .team-photo img{width:100%; height:100%; object-fit:cover;}
+  .team-info h3{font-size:20px; font-weight:500;}
+  .team-info .role{font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--sage-deep); text-transform:uppercase; letter-spacing:.05em; margin:6px 0 10px;}
+  .team-info p{font-size:14px; color:var(--ink-soft);}
+
+  /* ---------- SAFETY BAND ---------- */
+  .safety{background:var(--ink); color:var(--porcelain);}
+  .safety .section-head p{color:#C9CEC3;}
+  .safety .eyebrow{color:#9FB9A5;}
+  .safety-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px;}
+  .safety-item{border-top:1px solid rgba(242,240,234,0.22); padding-top:20px;}
+  .safety-item h4{font-family:'Newsreader'; font-size:19px; font-weight:500; color:var(--porcelain); margin-bottom:8px;}
+  .safety-item p{font-size:14px; color:#B9C0B2;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .testi-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:30px;}
+  .testi-card p.quote{font-family:'Newsreader'; font-style:italic; font-size:18px; line-height:1.5; margin-bottom:20px;}
+  .testi-card .who{font-size:13px; color:var(--stone);}
+  .testi-card .who strong{color:var(--ink); font-weight:600; font-family:'IBM Plex Sans';}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--paper);}
+  .faq-list{max-width:820px;}
+  .faq-item{border-top:1px solid var(--line); padding:26px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item h4{font-size:17px; font-weight:600; font-family:'IBM Plex Sans'; margin-bottom:10px;}
+  .faq-item p{font-size:14.5px; color:var(--ink-soft); max-width:65ch;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:var(--sage-deep); color:var(--porcelain); border-radius:20px;
+    padding:64px 56px; display:flex; justify-content:space-between; align-items:center; gap:40px;
+    margin:0 32px 88px; max-width:calc(var(--wrap) - 64px);
+  }
+  .final-cta h2{color:var(--porcelain); font-size:32px; max-width:16ch;}
+  .final-cta .btn-primary{background:var(--porcelain); color:var(--ink);}
+  .final-cta .btn-primary:hover{background:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:56px 0 40px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;}
+  .footer-col h4{font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--stone); margin-bottom:16px;}
+  .footer-col a, .footer-col p{display:block; font-size:14px; color:var(--ink-soft); margin-bottom:10px;}
+  .footer-col a:hover{color:var(--ink);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; font-size:12.5px; color:var(--stone); border-top:1px solid var(--line); padding-top:24px;}
+  .footer-bottom .disclaimer{max-width:640px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .hero-grid, .philosophy-grid, .process-row{grid-template-columns:1fr;}
+    .hero-visual{order:-1; max-width:420px; margin:0 auto;}
+    .services-grid{grid-template-columns:1fr;}
+    .team-grid, .testi-grid, .footer-grid{grid-template-columns:1fr;}
+    .safety-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-links{position:fixed; inset:var(--header-h, 64px) 0 0 0; background:var(--porcelain); flex-direction:column; padding:32px; gap:24px; transform:translateY(-120%); transition:transform .25s ease; border-top:1px solid var(--line); overflow-y:auto;}
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{display:block; background:none; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px;}
+    .final-cta{flex-direction:column; align-items:flex-start; padding:44px 32px; margin:0 20px 64px;}
+    .chip{display:none;}
+    .hero-copy h1{font-size:38px;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    .nav{padding:16px 20px;}
+    section{padding:64px 0;}
+    .section-head h2{font-size:28px;}
+    .safety-grid{grid-template-columns:1fr;}
+    .team-card{flex-direction:column;}
+    .team-photo{width:100%; height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">Veya<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#treatments">Treatments</a>
+      <a href="#process">How it works</a>
+      <a href="#team">Practitioners</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">Book a consultation</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">Menu</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Aesthetic clinic — consultation led</span>
+      <h1>Understand your skin <em>before</em> you spend on it.</h1>
+      <p class="lede">Veya is built around one rule: no treatment is recommended before a proper assessment. No quotas, no bundles you didn't ask for, no results that couldn't happen in daylight.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+        <a href="#treatments" class="btn btn-ghost">See treatments</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>12 yrs</strong>average practitioner experience</div>
+        <div><strong>1:1</strong>every plan reviewed by a registered practitioner</div>
+        <div><strong>0</strong>commission-based upselling, ever</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo-frame">
+        <img src="https://images.unsplash.com/photo-1728727217834-b190862837a3?auto=format&fit=crop&w=900&q=80" alt="Calm portrait of a Veya client with clear, healthy skin">
+      </div>
+      <div class="chip chip-1">TEXTURE <b>· reviewed</b></div>
+      <div class="chip chip-2">HYDRATION <b>· assessed</b></div>
+      <div class="chip chip-3">PLAN <b>· no pressure</b></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="philosophy">
+  <div class="wrap philosophy-grid">
+    <div>
+      <p class="philosophy-statement">"Most clinics sell you a treatment. We start by telling you what your skin doesn't need."</p>
+    </div>
+    <div class="philosophy-list">
+      <div class="philosophy-item">
+        <span class="mark">—</span>
+        <div>
+          <h4>Assessment before recommendation</h4>
+          <p>Every visit opens with a proper look at your skin under clinical light, not a sales script. You leave the first visit with an assessment, not a treatment plan you didn't ask for.</p>
+        </div>
+      </div>
+      <div class="philosophy-item">
+        <span class="mark">—</span>
+        <div>
+          <h4>Realistic before-and-afters</h4>
+          <p>We photograph in consistent, unfiltered daylight. What you see in consultation is what you can expect to see in the mirror — not a marketing render.</p>
+        </div>
+      </div>
+      <div class="philosophy-item">
+        <span class="mark">—</span>
+        <div>
+          <h4>Built for skin, not for urgency</h4>
+          <p>There's no countdown timer on your quote. Prices are fixed and published. You can think about it for a week and the offer stands.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Treatments</span>
+      <h2>Only what your assessment supports</h2>
+      <p>Every treatment below is offered after a consultation confirms it's a reasonable fit for your skin, your goals, and your medical history — never before.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="tag">Consultation</span>
+        <h3>Skin Confidence Consultation</h3>
+        <p>A 45-minute assessment covering barrier health, texture, tone, and a written plan — with or without ongoing treatment.</p>
+        <a href="#contact">Book this →</a>
+      </div>
+      <div class="service-card">
+        <span class="tag">Skin health</span>
+        <h3>Medical-Grade Facials</h3>
+        <p>Practitioner-led facials using clinical formulations matched to your skin's actual condition, not a fixed menu.</p>
+        <a href="#contact">Ask about this →</a>
+      </div>
+      <div class="service-card">
+        <span class="tag">Resurfacing</span>
+        <h3>Chemical Peels</h3>
+        <p>Graded peel strengths for tone and texture concerns, introduced gradually and reviewed between sessions.</p>
+        <a href="#contact">Ask about this →</a>
+      </div>
+      <div class="service-card">
+        <span class="tag">Collagen support</span>
+        <h3>Microneedling</h3>
+        <p>Fine needling to support the skin's own repair process, typically planned across a short course rather than a single visit.</p>
+        <a href="#contact">Ask about this →</a>
+      </div>
+      <div class="service-card">
+        <span class="tag">Line softening</span>
+        <h3>Anti-Wrinkle Treatment</h3>
+        <p>Prescribed and administered by a registered medical practitioner following a dedicated consultation and medical history review.</p>
+        <a href="#contact">Ask about this →</a>
+      </div>
+      <div class="service-card">
+        <span class="tag">Maintenance</span>
+        <h3>Home Care Planning</h3>
+        <p>A written, product-agnostic skincare routine you can fill anywhere — we're not paid more if you buy it from us.</p>
+        <a href="#contact">Ask about this →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="process" class="process">
+  <div class="wrap process-row">
+    <div class="process-photo">
+      <img src="https://images.unsplash.com/photo-1655026392641-bf283a5f12d4?auto=format&fit=crop&w=800&q=80" alt="Veya practitioner reviewing a client's skin assessment">
+    </div>
+    <div>
+      <div class="section-head" style="margin-bottom:36px;">
+        <span class="eyebrow">How a visit actually goes</span>
+        <h2>Four steps. No detours.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <div><h4>You tell us what's bothering you</h4><p>Not what treatment you think you need — just what you're noticing. We take it from there.</p></div>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <div><h4>We assess, under proper light</h4><p>A practitioner examines texture, tone, hydration, and sensitivity, and asks about your medical history.</p></div>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <div><h4>You get a written plan</h4><p>Options, timelines, and prices in writing — including the option to do nothing today.</p></div>
+        </div>
+        <div class="step">
+          <span class="num">04</span>
+          <div><h4>You decide, on your own time</h4><p>No same-visit pressure. Book a treatment now, later, or not at all.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="team" class="team">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Who you'll see</span>
+      <h2>Two practitioners, both registered</h2>
+      <p>Every clinical treatment at Veya is delivered or directly supervised by a registered medical professional.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1609357912333-27872db33d5c?auto=format&fit=crop&w=400&q=80" alt="Dr. Naomi Ferris, aesthetic doctor at Veya"></div>
+        <div class="team-info">
+          <h3>Dr. Naomi Ferris</h3>
+          <p class="role">Aesthetic Doctor · GMC Registered</p>
+          <p>Leads all injectable and prescription treatments. Fourteen years in dermatology-adjacent practice before founding Veya on the idea that consultations shouldn't feel like a pitch.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1699206791200-414d95e68450?auto=format&fit=crop&w=400&q=80" alt="Priya Anand, registered aesthetic nurse at Veya"></div>
+        <div class="team-info">
+          <h3>Priya Anand</h3>
+          <p class="role">Registered Aesthetic Nurse</p>
+          <p>Runs the Skin Confidence Consultation and most non-injectable treatments. Trained in medical dermatology before moving into aesthetics.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="safety">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How we operate</span>
+      <h2>The standards you can't see on a treatment menu</h2>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-item"><h4>Consultation required</h4><p>No treatment is booked without an assessment first — even for returning clients.</p></div>
+      <div class="safety-item"><h4>Fixed, published pricing</h4><p>Every price is listed before you arrive. No "it depends" quotes in the room.</p></div>
+      <div class="safety-item"><h4>Medical history on file</h4><p>Every client's history is reviewed by a registered practitioner before any prescription treatment.</p></div>
+      <div class="safety-item"><h4>No treatment quotas</h4><p>Practitioners are salaried, not commissioned on what they sell you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">In their words</span>
+      <h2>What clients notice first</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="quote">"They spent forty minutes telling me what I didn't need. I've never left a clinic feeling less sold to."</p>
+        <p class="who"><strong>Elena R.</strong> — Skin Confidence Consultation</p>
+      </div>
+      <div class="testi-card">
+        <p class="quote">"No pressure to book anything else. I came back two weeks later on my own terms, which says a lot."</p>
+        <p class="who"><strong>Marcus T.</strong> — Medical-Grade Facial</p>
+      </div>
+      <div class="testi-card">
+        <p class="quote">"My practitioner explained exactly what a peel could and couldn't fix for my skin. That honesty is why I stayed."</p>
+        <p class="who"><strong>Priya D.</strong> — Chemical Peel course</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Before you book</span>
+      <h2>Questions people ask first</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><h4>Will I be pushed to book a treatment at my first visit?</h4><p>No. The Skin Confidence Consultation ends with a written plan, not a booking requirement. Many clients leave with nothing scheduled and come back weeks later.</p></div>
+      <div class="faq-item"><h4>Is the consultation really free?</h4><p>Yes — the 45-minute Skin Confidence Consultation carries no charge and no obligation to book further treatment.</p></div>
+      <div class="faq-item"><h4>What if a treatment isn't right for me?</h4><p>We'll say so directly, and suggest what might help instead — including options outside the clinic, like a dermatologist referral if that's the better fit.</p></div>
+      <div class="faq-item"><h4>Do you guarantee results?</h4><p>No reputable clinic can guarantee an exact outcome, and we won't tell you otherwise. We'll give you a realistic range based on your skin and explain what affects it.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="final-cta" id="contact">
+  <h2>Start with a conversation, not a commitment.</h2>
+  <a href="#" class="btn btn-primary">Book your free consultation</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo" style="margin-bottom:14px; display:inline-block;">Veya.</a>
+        <p>42 Ashcombe Lane<br>London W1 — by appointment</p>
+        <p>Mon–Sat, 9:00–18:00</p>
+      </div>
+      <div class="footer-col">
+        <h4>Clinic</h4>
+        <a href="#treatments">Treatments</a>
+        <a href="#team">Practitioners</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Book</h4>
+        <a href="#contact">Free consultation</a>
+        <a href="tel:+442012345678">020 1234 5678</a>
+        <a href="mailto:hello@veyaclinic.co.uk">hello@veyaclinic.co.uk</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy policy</a>
+        <a href="#">Consent & treatment terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="disclaimer">Veya Aesthetic Clinic is a fictional business created for a design exercise. Results vary by individual and are never guaranteed; all prescription treatments are subject to medical consultation.</p>
+      <p>© 2026 Veya Aesthetic Clinic</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  const header = document.querySelector('header');
+
+  // Keep the mobile menu's top edge locked to the header's real, current
+  // height (fonts loading, wrapping, different devices all change this),
+  // instead of a hardcoded pixel value that drifts out of sync.
+  function syncHeaderHeight(){
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  window.addEventListener('load', syncHeaderHeight);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncHeaderHeight);
+  }
+
+  function setMenuOpen(open){
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+
+  // Close on resize back up to desktop so the menu can't get stuck open.
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) setMenuOpen(false);
+  });
+</script>
+
+</body>
+</html>
